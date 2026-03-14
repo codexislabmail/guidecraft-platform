@@ -1,0 +1,296 @@
+GuideCraft SaaS – Development Milestones Prompts
+
+Milestone 1 — Project Foundation & Architecture Create the foundation of
+a SaaS product called “GuideCraft” which is a Product Onboarding and
+Announcement platform.
+
+Tech Stack: Frontend: Angular (latest) + Tailwind CSS Backend: Supabase
+(PostgreSQL + Auth + Storage) SDK: Vanilla JavaScript Deployment ready
+for Vercel / Netlify
+
+Project Structure: guidecraft/ web/ (Angular application) sdk/ (Vanilla
+JS SDK) supabase/ (SQL scripts & migrations) docs/
+
+Requirements: Configure Angular workspace Tailwind CSS setup Environment
+configuration: dev staging production
+
+Create environment files: environment.dev.ts environment.staging.ts
+environment.prod.ts
+
+Include: API base URL Supabase keys Feature flags
+
+Create base Angular modules: core/ auth/ shared/ dashboard/ landing/
+
+Add routing structure for: / /login /signup /dashboard /projects
+/analytics /billing /docs
+
+Goal: A clean scalable SaaS architecture.
+
+------------------------------------------------------------------------
+
+Milestone 2 — Supabase Database & Multi-Tenant Architecture
+
+Design the Supabase database schema for a multi-tenant SaaS platform
+called GuideCraft.
+
+Tables required:
+
+accounts users projects project_users api_keys templates tours
+tour_steps announcements tour_events announcement_events subscriptions
+billing
+
+Add Row Level Security policies so users can only access projects they
+belong to.
+
+Provide: Supabase SQL scripts Sample seed data Indexes for performance
+
+------------------------------------------------------------------------
+
+Milestone 3 — Authentication & User Management
+
+Implement authentication and team management for GuideCraft.
+
+Use Supabase Auth.
+
+Features: Signup Login Logout Password reset
+
+User roles: Owner Admin Editor Viewer
+
+Features: Invite team members to projects Assign roles Remove users
+Project switching
+
+Angular modules: auth/ user-management/
+
+Components: login-page signup-page forgot-password team-members-page
+invite-user-modal
+
+Implement: Supabase auth integration Auth guard Role based route guard
+
+------------------------------------------------------------------------
+
+Milestone 4 — Projects & API Key Management
+
+Implement project management in GuideCraft dashboard.
+
+Features: Create project Edit project Delete project Generate API keys
+
+Each project must support environments: development staging production
+
+Generate unique API keys per environment.
+
+Dashboard pages: Projects list Create project modal Project settings API
+keys page
+
+------------------------------------------------------------------------
+continue-----
+Milestone 5 — Template System
+
+Create a reusable template system for GuideCraft onboarding tours and
+announcements.
+
+Supported template types: text text + image video custom HTML
+interactive card
+
+Admin users should be able to: Create template Edit template Delete
+template Preview template
+
+Angular components: template-list template-editor template-preview
+
+------------------------------------------------------------------------
+
+Milestone 6 — Onboarding Tours Builder
+
+Implement onboarding tour management.
+
+Features: Create tour Add steps Edit steps Reorder steps Delete steps
+
+Each step includes: target selector title content template placement
+highlight
+
+Add a visual builder: Load a website inside iframe Allow clicking
+elements Capture CSS selector Add step automatically
+
+------------------------------------------------------------------------
+
+Milestone 7 — Announcements System
+
+Implement announcement system in GuideCraft.
+
+Types: banner modal slideout tooltip
+
+Features: Create announcement Schedule announcement Target specific
+pages Target user segments
+
+Angular pages: announcement list create announcement announcement
+analytics
+
+------------------------------------------------------------------------
+
+Milestone 8 — SDK (Client Script)
+
+Create a lightweight JavaScript SDK for GuideCraft.
+
+File: guidecraft-sdk.js
+
+Features:
+
+GuideCraft.init({ apiKey: ““, userId:”“, userProperties: {} })
+
+SDK must: Validate API key Fetch tours and announcements from Supabase
+Cache config in localStorage (10 minutes)
+
+Track analytics:
+
+tour_started step_viewed step_completed tour_completed tour_skipped
+
+announcement_shown announcement_clicked announcement_dismissed
+
+------------------------------------------------------------------------
+
+Milestone 9 — Analytics System
+
+Implement analytics system for GuideCraft.
+
+Dashboard analytics must include:
+
+Tour analytics: users started completion rate drop off per step
+
+Announcement analytics: views clicks dismiss rate
+
+------------------------------------------------------------------------
+
+Milestone 10 — Billing & Plans
+done-----
+Implement SaaS billing system using Stripe.
+
+Plans: Free Starter Growth Enterprise
+
+Limits: Projects Tours Announcements Team members Monthly events
+
+------------------------------------------------------------------------
+
+Milestone 11 — Landing Website
+
+Create marketing landing website for GuideCraft.
+
+Pages: Home Features Pricing Docs Blog Login Signup
+
+Include Live demo area where users can interact with onboarding tours
+and announcements without signup.
+
+------------------------------------------------------------------------
+
+Milestone 12 — Deployment & DevOps
+
+Prepare GuideCraft for production deployment.
+
+Add: Docker support Environment configs CI/CD pipeline
+
+Deployment targets: Frontend → Vercel / Netlify Backend → Supabase SDK →
+CDN (Cloudflare)
+
+Include documentation for setup and deployment.
+
+------------------------------------------------------------------------
+
+Milestone 13 — Advanced Targeting & Personalization
+
+Implement advanced user segmentation and behavioral targeting.
+
+Features: Device-based targeting (mobile/desktop/tablet) Geographic targeting
+Time-based scheduling User behavior triggers Custom user segments
+
+Personalization: Dynamic content based on user properties Adaptive tour
+paths Personalized announcements
+
+Angular components: segment-builder targeting-rules behavior-triggers
+
+Analytics enhancements: Segment performance A/B test results Conversion
+funnels
+
+------------------------------------------------------------------------
+
+Milestone 14 — Integrations & Ecosystem
+
+Build integration capabilities for GuideCraft.
+
+Webhook system: Event triggers Custom payloads Retry logic Rate limiting
+
+Third-party integrations: Slack/Teams notifications HubSpot/Salesforce
+CRM Google Analytics Segment Mixpanel
+
+Developer tools: REST API documentation GraphQL endpoint SDK
+extensions Playground environment
+
+Marketplace: Template sharing Community templates Integration
+marketplace
+
+------------------------------------------------------------------------
+
+Milestone 15 — Enterprise Features & Security
+
+Add enterprise-grade features and security.
+
+SSO integration: SAML 2.0 OAuth 2.0 LDAP Active Directory
+
+Advanced security: IP whitelisting API rate limiting Audit logs
+GDPR compliance tools SOC2 compliance
+
+Enterprise features: Custom branding White-label options Priority support
+Dedicated infrastructure Advanced reporting
+
+Compliance: Data export tools Cookie consent Privacy controls
+
+------------------------------------------------------------------------
+
+Milestone 16 — Performance & Scalability
+
+Optimize GuideCraft for enterprise scale.
+
+Performance improvements: CDN optimization Lazy loading Service worker
+Image compression Database query optimization
+
+Scalability features: Horizontal scaling Load balancing Caching strategies
+Database sharding Monitoring and alerting
+
+SDK enhancements: TypeScript SDK React SDK Vue.js SDK Angular SDK
+Bundle size optimization
+
+Reliability: Error tracking Uptime monitoring Disaster recovery Backup
+strategies
+
+------------------------------------------------------------------------
+
+Milestone 17 — AI-Powered Features
+
+Implement AI-powered tour and announcement optimization.
+
+AI features: Smart tour recommendations Content optimization
+Predictive analytics Automated A/B testing Chatbot integration
+
+Content intelligence: Natural language processing Sentiment analysis
+Content scoring Automated translation
+
+User insights: Predictive user behavior Churn prediction Engagement
+scoring Personalization engine
+
+Machine learning: Tour performance prediction Optimal timing
+recommendations Content generation assistance
+
+------------------------------------------------------------------------
+
+Milestone 18 — Advanced Analytics & Reporting
+
+Build comprehensive analytics and reporting system.
+
+Advanced dashboards: Real-time analytics Custom reports Executive
+dashboards Team performance metrics
+
+Data visualization: Heatmaps User journey maps Conversion funnels
+Cohort analysis Retention curves
+
+Export capabilities: PDF reports CSV exports API data access Scheduled
+reports Custom report builder
+
+Business intelligence: ROI tracking Revenue attribution Customer
+lifetime value Churn analysis

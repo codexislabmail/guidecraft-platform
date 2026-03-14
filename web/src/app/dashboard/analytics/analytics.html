@@ -1,0 +1,274 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-6">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Analytics Dashboard</h1>
+          <p class="mt-1 text-sm text-gray-500">Track tour performance and user engagement</p>
+        </div>
+        <div class="flex space-x-3">
+          <select class="block px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="selectedProject" (change)="loadAnalytics()">
+            <option value="">All Projects</option>
+            <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+          </select>
+          <select class="block px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="dateRange" (change)="loadAnalytics()">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last year</option>
+          </select>
+          <button class="btn-primary" (click)="exportReport()">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Export Report
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overview Stats -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate">Total Views</dt>
+              <dd class="text-lg font-medium text-gray-900">{{ analytics.totalViews.toLocaleString() }}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-green-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate">Completions</dt>
+              <dd class="text-lg font-medium text-gray-900">{{ analytics.totalCompletions.toLocaleString() }}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-yellow-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate">Avg. Completion Rate</dt>
+              <dd class="text-lg font-medium text-gray-900">{{ analytics.avgCompletionRate }}%</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-500 truncate">Avg. Time to Complete</dt>
+              <dd class="text-lg font-medium text-gray-900">{{ analytics.avgTimeToComplete }}s</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Tour Performance Chart -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Tour Performance</h3>
+        <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+          <div class="text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+            <p class="text-gray-500">Performance chart will be rendered here</p>
+            <p class="text-sm text-gray-400">Tour completion rates over time</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Engagement Chart -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">User Engagement</h3>
+        <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+          <div class="text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+            </svg>
+            <p class="text-gray-500">Engagement chart will be rendered here</p>
+            <p class="text-sm text-gray-400">Daily active users and interactions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Analytics Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Tour Funnel Analytics -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Tour Funnel Analytics</h3>
+        <div class="space-y-4">
+          <div *ngFor="let tour of tourFunnelData" class="border border-gray-200 rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-medium text-gray-900">{{ tour.name }}</h4>
+              <span class="text-sm text-gray-500">{{ tour.usersStarted }} users started</span>
+            </div>
+            
+            <!-- Funnel Steps -->
+            <div class="space-y-2">
+              <div *ngFor="let step of tour.steps; let i = index" class="flex items-center">
+                <div class="w-16 text-xs text-gray-500">Step {{ i + 1 }}</div>
+                <div class="flex-1 mx-3">
+                  <div class="bg-gray-200 rounded-full h-6 relative">
+                    <div class="bg-blue-500 h-6 rounded-full transition-all duration-300" 
+                         [style.width.%]="step.completionRate"
+                         [ngClass]="getStepColorClass(step.completionRate)">
+                    </div>
+                    <span class="absolute inset-0 flex items-center justify-center text-xs font-medium text-white">
+                      {{ step.completionRate }}%
+                    </span>
+                  </div>
+                </div>
+                <div class="w-16 text-xs text-gray-500 text-right">{{ step.users }} users</div>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-gray-200">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Drop-off Rate:</span>
+                <span class="font-medium" [ngClass]="getDropoffRateClass(tour.dropoffRate)">
+                  {{ tour.dropoffRate }}%
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcement Analytics -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Announcement Analytics</h3>
+        <div class="space-y-4">
+          <div *ngFor="let announcement of announcementAnalytics" class="border border-gray-200 rounded-lg p-4">
+            <div class="flex justify-between items-center mb-3">
+              <h4 class="font-medium text-gray-900">{{ announcement.title }}</h4>
+              <span class="px-2 py-1 text-xs font-medium rounded-full" 
+                    [ngClass]="getAnnouncementTypeClass(announcement.type)">
+                {{ announcement.type }}
+              </span>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 text-center">
+              <div>
+                <div class="text-2xl font-bold text-blue-600">{{ announcement.views.toLocaleString() }}</div>
+                <div class="text-xs text-gray-500">Views</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-green-600">{{ announcement.clicks.toLocaleString() }}</div>
+                <div class="text-xs text-gray-500">Clicks</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-orange-600">{{ announcement.dismissals.toLocaleString() }}</div>
+                <div class="text-xs text-gray-500">Dismissals</div>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-gray-200 grid grid-cols-2 gap-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">CTR:</span>
+                <span class="font-medium text-green-600">{{ announcement.clickRate }}%</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Dismiss Rate:</span>
+                <span class="font-medium text-orange-600">{{ announcement.dismissRate }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Tours Table -->
+    <div class="bg-white rounded-lg shadow-sm">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Top Performing Tours</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tour Name</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Views</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Completions</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Completion Rate</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg. Time</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr *ngFor="let tour of topTours" class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-medium text-gray-900">{{ tour.name }}</div>
+                  <div class="text-sm text-gray-500">{{ tour.description || 'No description' }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ getProjectName(tour.project_id) }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ tour.total_views.toLocaleString() }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">{{ tour.total_completions.toLocaleString() }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" [ngClass]="getCompletionRateClass(tour.completion_rate)">
+                    {{ tour.completion_rate }}%
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {{ tour.avg_completion_time }}s
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="topTours.length === 0" class="text-center py-12">
+          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900">No analytics data available</h3>
+          <p class="mt-1 text-sm text-gray-500">Start creating tours to see analytics data here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

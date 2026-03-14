@@ -1,0 +1,117 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Navigation Header -->
+  <nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="text-xl font-semibold text-gray-900">GuideCraft</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-500 hover:text-gray-700">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+          </button>
+          <div class="flex items-center space-x-2">
+            <div class="h-8 w-8 rounded-full bg-primary-500 flex items-center justify-center">
+              <span class="text-white text-sm font-medium">U</span>
+            </div>
+            <span class="text-sm font-medium text-gray-700">User</span>
+          </div>
+          <button (click)="logout()" class="text-sm text-gray-500 hover:text-gray-700">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Welcome Section -->
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-gray-900">Welcome to GuideCraft Dashboard</h2>
+      <p class="mt-2 text-gray-600">Create and manage your onboarding tours and announcements</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="card p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-primary-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Projects</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.projects }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-green-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Active Tours</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.tours }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-yellow-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Announcements</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.announcements }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3">
+            <svg class="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Team Members</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.teamMembers }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card p-6 hover:shadow-md transition-shadow cursor-pointer">
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Create New Project</h3>
+        <p class="text-gray-600 mb-4">Start building tours and announcements for your product</p>
+        <button class="btn-primary">Create Project</button>
+      </div>
+
+      <div class="card p-6 hover:shadow-md transition-shadow cursor-pointer">
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Build Tour</h3>
+        <p class="text-gray-600 mb-4">Create interactive onboarding experiences for your users</p>
+        <button class="btn-primary">Build Tour</button>
+      </div>
+
+      <div class="card p-6 hover:shadow-md transition-shadow cursor-pointer">
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Send Announcement</h3>
+        <p class="text-gray-600 mb-4">Share important updates with your users</p>
+        <button class="btn-primary">Send Announcement</button>
+      </div>
+    </div>
+  </div>
+</div>

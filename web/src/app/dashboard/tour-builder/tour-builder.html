@@ -1,0 +1,254 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-6">
+        <div class="flex items-center">
+          <button class="mr-4 text-gray-500 hover:text-gray-700" (click)="goBack()">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+          </button>
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900">Tour Builder</h1>
+            <p class="mt-1 text-sm text-gray-500">{{ tour?.name || 'New Tour' }} - Create interactive step-by-step tours</p>
+          </div>
+        </div>
+        <div class="flex space-x-3">
+          <button class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50" (click)="previewTour()">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+            Preview
+          </button>
+          <button class="btn-primary" (click)="saveTour()">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            Save Tour
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour Settings -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+      <h2 class="text-lg font-medium text-gray-900 mb-4">Tour Settings</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="tourName" class="block text-sm font-medium text-gray-700">Tour Name</label>
+          <input 
+            id="tourName" 
+            type="text" 
+            required 
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+            [(ngModel)]="tourSettings.name"
+          >
+        </div>
+        
+        <div>
+          <label for="tourStatus" class="block text-sm font-medium text-gray-700">Status</label>
+          <select 
+            id="tourStatus" 
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+            [(ngModel)]="tourSettings.status"
+          >
+            <option value="draft">Draft</option>
+            <option value="active">Active</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        
+        <div>
+          <label for="tourTrigger" class="block text-sm font-medium text-gray-700">Trigger</label>
+          <select 
+            id="tourTrigger" 
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+            [(ngModel)]="tourSettings.trigger"
+          >
+            <option value="manual">Manual</option>
+            <option value="on_first_visit">On First Visit</option>
+            <option value="on_page_load">On Page Load</option>
+            <option value="on_element_click">On Element Click</option>
+          </select>
+        </div>
+        
+        <div>
+          <label for="tourTarget" class="block text-sm font-medium text-gray-700">Target Selector</label>
+          <input 
+            id="tourTarget" 
+            type="text" 
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+            placeholder="#welcome-button, .dashboard"
+            [(ngModel)]="tourSettings.target_selector"
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Tour Steps -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-lg font-medium text-gray-900">Tour Steps</h2>
+        <button class="btn-primary" (click)="addStep()">
+          <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Add Step
+        </button>
+      </div>
+
+      <!-- Steps List -->
+      <div class="space-y-4">
+        <div *ngFor="let step of steps; let i = index" class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+              <div class="h-8 w-8 rounded-full bg-primary-100 flex items-center justify-center mr-3">
+                <span class="text-primary-600 font-semibold text-sm">{{ i + 1 }}</span>
+              </div>
+              <div>
+                <input 
+                  type="text" 
+                  class="text-lg font-medium text-gray-900 border-b border-transparent hover:border-gray-300 focus:border-primary-500 focus:outline-none px-1 py-1"
+                  placeholder="Step {{ i + 1 }} Title"
+                  [(ngModel)]="step.title"
+                >
+                <p class="text-sm text-gray-500 mt-1">Step {{ i + 1 }} of {{ steps.length }}</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button class="text-gray-400 hover:text-gray-600" (click)="moveStepUp(i)" [disabled]="i === 0">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                </svg>
+              </button>
+              <button class="text-gray-400 hover:text-gray-600" (click)="moveStepDown(i)" [disabled]="i === steps.length - 1">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <button class="text-gray-400 hover:text-red-600" (click)="deleteStep(i)">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Content</label>
+              <textarea 
+                rows="4"
+                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                placeholder="Enter the step content..."
+                [(ngModel)]="step.content"
+              ></textarea>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Target Selector</label>
+              <input 
+                type="text" 
+                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                placeholder="#element, .class, etc."
+                [(ngModel)]="step.target_selector"
+              >
+            </div>
+          </div>
+
+          <!-- Step Position -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Position</label>
+              <select class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="step.position">
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+                <option value="center">Center</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Template</label>
+              <select class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="step.template_id" (change)="onTemplateChange(step)">
+                <option value="">None</option>
+                <option *ngFor="let template of templates" [value]="template.id">{{ template.name }}</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+              <select class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="step.type">
+                <option value="tooltip">Tooltip</option>
+                <option value="modal">Modal</option>
+                <option value="highlight">Highlight</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Template Preview -->
+          <div *ngIf="step.template_id && getTemplatePreviewString(step.template_id)" class="mt-4 p-4 bg-gray-50 rounded-lg">
+            <div class="text-sm text-gray-600 mb-2">Template Preview:</div>
+            <div [innerHTML]="getTemplatePreviewString(step.template_id) | safeHtml"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="steps.length === 0" class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No steps yet</h3>
+        <p class="mt-1 text-sm text-gray-500">Add your first step to get started.</p>
+        <div class="mt-6">
+          <button class="btn-primary" (click)="addStep()">Add First Step</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div *ngIf="showPreviewModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-screen overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-medium text-gray-900">Tour Preview</h3>
+        <button class="text-gray-400 hover:text-gray-600" (click)="closePreview()">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="bg-gray-50 rounded-lg p-6">
+        <div class="text-center mb-4">
+          <h4 class="text-xl font-semibold mb-2">{{ tourSettings.name }}</h4>
+          <p class="text-gray-600">This is how your tour will appear to users</p>
+        </div>
+        
+        <div class="space-y-4">
+          <div *ngFor="let step of steps; let i = index" class="bg-white rounded-lg p-4 border border-gray-200">
+            <div class="flex items-center mb-2">
+              <div class="h-6 w-6 rounded-full bg-primary-100 flex items-center justify-center mr-2">
+                <span class="text-primary-600 font-semibold text-xs">{{ i + 1 }}</span>
+              </div>
+              <h5 class="font-medium">{{ step.title || `Step ${i + 1}` }}</h5>
+            </div>
+            <p class="text-gray-600 mb-2">{{ step.content }}</p>
+            <div class="text-xs text-gray-500">
+              Target: {{ step.target_selector || 'None' }} | Position: {{ step.position }} | Type: {{ step.type }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuideCraft SDK Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .demo-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .button {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: background 0.2s;
+        }
+        
+        .button:hover {
+            background: #2c5282;
+        }
+        
+        .button.secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .button.secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .target-element {
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .highlight-target {
+            background: #fef5e7;
+            border-color: #f39c12;
+        }
+        
+        .status {
+            background: #e6fffa;
+            border: 1px solid #38b2ac;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        
+        .status.error {
+            background: #fed7d7;
+            border-color: #e53e3e;
+        }
+        
+        .status.success {
+            background: #f0fff4;
+            border-color: #38a169;
+        }
+        
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 GuideCraft SDK Demo</h1>
+            <p>Interactive tour and announcement system demonstration</p>
+        </div>
+
+        <div class="status" id="status">
+            <strong>Status:</strong> <span id="status-text">Initializing GuideCraft SDK...</span>
+        </div>
+
+        <div class="demo-section">
+            <h3>🚀 SDK Initialization</h3>
+            <p>The SDK is automatically initialized when the page loads. Check the status above.</p>
+            <div class="code-block">
+GuideCraft.init({
+  apiKey: "demo-api-key-123",
+  userId: "demo-user-456",
+  userProperties: {
+    plan: "premium",
+    role: "admin"
+  }
+});
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🎮 Tour Management</h3>
+            <p>Test different tour features and interactions:</p>
+            
+            <button class="button" onclick="startDemoTour()">Start Demo Tour</button>
+            <button class="button secondary" onclick="skipCurrentTour()">Skip Current Tour</button>
+            <button class="button secondary" onclick="completeCurrentTour()">Complete Tour</button>
+            
+            <div class="target-element" id="tour-target-1">
+                📍 Tour Target 1 - This element will be highlighted in the tour
+            </div>
+            
+            <div class="target-element" id="tour-target-2">
+                📍 Tour Target 2 - Another target element for step 2
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>📢 Announcement System</h3>
+            <p>Test different announcement types:</p>
+            
+            <div class="grid">
+                <button class="button" onclick="showBanner()">Show Banner</button>
+                <button class="button" onclick="showModal()">Show Modal</button>
+                <button class="button" onclick="showSlideout()">Show Slideout</button>
+                <button class="button" onclick="showTooltip()">Show Tooltip</button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>📊 Analytics Tracking</h3>
+            <p>All interactions are automatically tracked. View console for analytics events.</p>
+            
+            <button class="button" onclick="trackCustomEvent()">Track Custom Event</button>
+            <button class="button secondary" onclick="viewAnalyticsQueue()">View Analytics Queue</button>
+            
+            <div id="analytics-display" style="margin-top: 15px; font-family: monospace; font-size: 12px;"></div>
+        </div>
+
+        <div class="demo-section">
+            <h3>⚙️ SDK API</h3>
+            <p>Test various SDK methods and check their return values:</p>
+            
+            <div class="grid">
+                <button class="button" onclick="checkInitialization()">Check Init Status</button>
+                <button class="button" onclick="getAvailableTours()">Get Tours</button>
+                <button class="button" onclick="getAvailableAnnouncements()">Get Announcements</button>
+                <button class="button" onclick="clearCache()">Clear Cache</button>
+            </div>
+            
+            <div id="api-output" style="margin-top: 15px; font-family: monospace; font-size: 12px;"></div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🎨 Customization</h3>
+            <p>Test highlighting and custom styling:</p>
+            
+            <button class="button" onclick="highlightElement()">Highlight Target 1</button>
+            <button class="button secondary" onclick="removeHighlight()">Remove Highlight</button>
+            
+            <div class="target-element" id="custom-target">
+                🎨 Custom Target - Click to highlight this element
+            </div>
+        </div>
+    </div>
+
+    <!-- Load GuideCraft SDK -->
+    <script src="guidecraft-sdk.js"></script>
+    
+    <script>
+        // Demo configuration
+        let demoTourData = null;
+        let demoAnnouncementData = null;
+
+        // Initialize SDK when page loads
+        window.addEventListener('load', function() {
+            initializeDemo();
+        });
+
+        function initializeDemo() {
+            try {
+                // Initialize GuideCraft with demo API key
+                const success = GuideCraft.init({
+                    apiKey: "demo-api-key-123",
+                    userId: "demo-user-456",
+                    userProperties: {
+                        plan: "premium",
+                        role: "admin",
+                        signupDate: "2024-01-15"
+                    }
+                });
+
+                if (success) {
+                    updateStatus('SDK initialized successfully! Ready for demo.', 'success');
+                    setupDemoData();
+                } else {
+                    updateStatus('SDK initialization failed. Check console for errors.', 'error');
+                }
+            } catch (error) {
+                updateStatus('Error initializing SDK: ' + error.message, 'error');
+                console.error('GuideCraft initialization error:', error);
+            }
+        }
+
+        function updateStatus(message, type = 'info') {
+            const statusEl = document.getElementById('status');
+            const statusText = document.getElementById('status-text');
+            
+            statusText.textContent = message;
+            statusEl.className = 'status ' + type;
+        }
+
+        function setupDemoData() {
+            // Create demo tour data
+            demoTourData = {
+                id: 'demo-tour-1',
+                name: 'Demo Tour',
+                steps: [
+                    {
+                        id: 'step-1',
+                        title: 'Welcome to GuideCraft!',
+                        content: 'This is the first step of our demo tour. GuideCraft helps you create interactive product tours.',
+                        target_selector: '#tour-target-1',
+                        position: 'bottom',
+                        type: 'tooltip'
+                    },
+                    {
+                        id: 'step-2',
+                        title: 'Multiple Targets',
+                        content: 'You can target any element on the page using CSS selectors. This is step 2.',
+                        target_selector: '#tour-target-2',
+                        position: 'top',
+                        type: 'tooltip'
+                    },
+                    {
+                        id: 'step-3',
+                        title: 'Tour Complete!',
+                        content: 'Congratulations! You\'ve completed the demo tour. Check the analytics to see the tracked events.',
+                        target_selector: null,
+                        position: 'center',
+                        type: 'modal'
+                    }
+                ]
+            };
+
+            // Create demo announcement data
+            demoAnnouncementData = {
+                banner: {
+                    id: 'demo-banner',
+                    type: 'banner',
+                    title: '🎉 New Feature Available',
+                    content: 'Check out our new analytics dashboard for detailed insights!'
+                },
+                modal: {
+                    id: 'demo-modal',
+                    type: 'modal',
+                    title: '📊 Important Update',
+                    content: 'We\'ve improved our tour builder with new features and better performance.',
+                    actions: [
+                        { action: 'learn_more', text: 'Learn More' },
+                        { action: 'dismiss', text: 'Maybe Later' }
+                    ]
+                },
+                slideout: {
+                    id: 'demo-slideout',
+                    type: 'slideout',
+                    title: '💡 Pro Tip',
+                    content: 'Use keyboard arrows to navigate through tours quickly.'
+                },
+                tooltip: {
+                    id: 'demo-tooltip',
+                    type: 'tooltip',
+                    title: '🚀 Quick Start',
+                    content: 'Click the "Start Demo Tour" button to begin!'
+                }
+            };
+        }
+
+        // Tour Management Functions
+        function startDemoTour() {
+            if (GuideCraft.isInitialized()) {
+                // In a real implementation, this would fetch from Supabase
+                // For demo, we'll simulate starting a tour
+                updateStatus('Starting demo tour...', 'info');
+                
+                // Simulate tour start (in real SDK, this would be GuideCraft.startTour())
+                console.log('Tour started:', demoTourData);
+                updateStatus('Demo tour started! Follow the steps.', 'success');
+            } else {
+                updateStatus('SDK not initialized yet.', 'error');
+            }
+        }
+
+        function skipCurrentTour() {
+            updateStatus('Tour skipped', 'info');
+            console.log('Tour skipped event tracked');
+        }
+
+        function completeCurrentTour() {
+            updateStatus('Tour completed successfully!', 'success');
+            console.log('Tour completed event tracked');
+        }
+
+        // Announcement Functions
+        function showBanner() {
+            updateStatus('Showing banner announcement...', 'info');
+            console.log('Banner announcement:', demoAnnouncementData.banner);
+            
+            // Create banner manually for demo
+            const banner = document.createElement('div');
+            banner.className = 'guidecraft-banner';
+            banner.innerHTML = `
+                <div style="background: #3182ce; color: white; padding: 12px; text-align: center; position: fixed; top: 0; left: 0; right: 0; z-index: 999999;">
+                    <strong>${demoAnnouncementData.banner.title}</strong> - ${demoAnnouncementData.banner.content}
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: white; float: right; cursor: pointer; font-size: 18px;">&times;</button>
+                </div>
+            `;
+            document.body.appendChild(banner);
+        }
+
+        function showModal() {
+            updateStatus('Showing modal announcement...', 'info');
+            console.log('Modal announcement:', demoAnnouncementData.modal);
+            
+            // Create modal manually for demo
+            const modal = document.createElement('div');
+            modal.className = 'guidecraft-modal';
+            modal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999999;">
+                    <div style="background: white; padding: 20px; border-radius: 8px; max-width: 400px;">
+                        <h3 style="margin-top: 0;">${demoAnnouncementData.modal.title}</h3>
+                        <p>${demoAnnouncementData.modal.content}</p>
+                        <div style="margin-top: 15px;">
+                            <button class="button" onclick="alert('${demoAnnouncementData.modal.actions[0].action}')">${demoAnnouncementData.modal.actions[0].text}</button>
+                            <button class="button secondary" onclick="this.closest('.guidecraft-modal').remove()">${demoAnnouncementData.modal.actions[1].text}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function showSlideout() {
+            updateStatus('Showing slideout announcement...', 'info');
+            console.log('Slideout announcement:', demoAnnouncementData.slideout);
+            
+            // Create slideout manually for demo
+            const slideout = document.createElement('div');
+            slideout.className = 'guidecraft-slideout';
+            slideout.innerHTML = `
+                <div style="position: fixed; top: 0; right: 0; bottom: 0; width: 300px; background: white; box-shadow: -2px 0 8px rgba(0,0,0,0.1); z-index: 999999; transform: translateX(100%); transition: transform 0.3s ease; padding: 20px;">
+                    <h4 style="margin-top: 0;">${demoAnnouncementData.slideout.title}</h4>
+                    <p>${demoAnnouncementData.slideout.content}</p>
+                    <button class="button secondary" onclick="this.parentElement.style.transform = 'translateX(100%)'; setTimeout(() => this.parentElement.remove(), 300);">Close</button>
+                </div>
+            `;
+            document.body.appendChild(slideout);
+            
+            // Animate in
+            setTimeout(() => {
+                slideout.querySelector('div').style.transform = 'translateX(0)';
+            }, 100);
+        }
+
+        function showTooltip() {
+            updateStatus('Showing tooltip announcement...', 'info');
+            console.log('Tooltip announcement:', demoAnnouncementData.tooltip);
+            
+            // Create tooltip manually for demo
+            const tooltip = document.createElement('div');
+            tooltip.className = 'guidecraft-tooltip';
+            tooltip.innerHTML = `
+                <div style="position: fixed; top: 100px; right: 20px; background: #333; color: white; padding: 12px; border-radius: 6px; max-width: 250px; z-index: 999999;">
+                    <strong>${demoAnnouncementData.tooltip.title}</strong><br>
+                    ${demoAnnouncementData.tooltip.content}
+                    <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; float: right; cursor: pointer; margin-left: 10px;">&times;</button>
+                </div>
+            `;
+            document.body.appendChild(tooltip);
+        }
+
+        // Analytics Functions
+        function trackCustomEvent() {
+            updateStatus('Tracking custom event...', 'info');
+            
+            // Simulate custom tracking
+            const event = {
+                type: 'custom_demo_event',
+                data: {
+                    action: 'button_click',
+                    timestamp: new Date().toISOString(),
+                    user_id: 'demo-user-456'
+                }
+            };
+            
+            console.log('Custom event tracked:', event);
+            updateStatus('Custom event tracked. Check console.', 'success');
+        }
+
+        function viewAnalyticsQueue() {
+            const display = document.getElementById('analytics-display');
+            
+            // Simulate analytics queue
+            const queue = [
+                { event: 'tour_started', timestamp: new Date().toISOString() },
+                { event: 'step_viewed', timestamp: new Date().toISOString() },
+                { event: 'announcement_shown', timestamp: new Date().toISOString() }
+            ];
+            
+            display.innerHTML = '<strong>Analytics Queue:</strong><br>' + 
+                JSON.stringify(queue, null, 2);
+        }
+
+        // API Functions
+        function checkInitialization() {
+            const isInit = GuideCraft.isInitialized();
+            const output = document.getElementById('api-output');
+            output.innerHTML = '<strong>SDK Initialized:</strong> ' + isInit;
+            updateStatus('Checked initialization status', 'info');
+        }
+
+        function getAvailableTours() {
+            const tours = GuideCraft.getTours();
+            const output = document.getElementById('api-output');
+            output.innerHTML = '<strong>Available Tours:</strong><br>' + 
+                JSON.stringify(tours, null, 2);
+            updateStatus('Retrieved available tours', 'info');
+        }
+
+        function getAvailableAnnouncements() {
+            const announcements = GuideCraft.getAnnouncements();
+            const output = document.getElementById('api-output');
+            output.innerHTML = '<strong>Available Announcements:</strong><br>' + 
+                JSON.stringify(announcements, null, 2);
+            updateStatus('Retrieved available announcements', 'info');
+        }
+
+        function clearCache() {
+            localStorage.removeItem('guidecraft_cache');
+            localStorage.removeItem('guidecraft_analytics_queue');
+            updateStatus('Cache cleared successfully', 'success');
+        }
+
+        // Customization Functions
+        function highlightElement() {
+            const target = document.getElementById('custom-target');
+            target.classList.add('highlight-target');
+            updateStatus('Element highlighted', 'success');
+        }
+
+        function removeHighlight() {
+            const target = document.getElementById('custom-target');
+            target.classList.remove('highlight-target');
+            updateStatus('Highlight removed', 'info');
+        }
+
+        // Add click handler to custom target
+        document.addEventListener('DOMContentLoaded', function() {
+            const customTarget = document.getElementById('custom-target');
+            if (customTarget) {
+                customTarget.addEventListener('click', highlightElement);
+            }
+        });
+    </script>
+</body>
+</html>

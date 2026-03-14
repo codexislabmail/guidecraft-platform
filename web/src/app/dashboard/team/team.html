@@ -1,0 +1,154 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-6">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Team Management</h1>
+          <p class="mt-1 text-sm text-gray-500">Manage your team members and their roles</p>
+        </div>
+        <button class="btn-primary" (click)="showInviteModal = true">
+          <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Invite Member
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Members List -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+      <div class="px-4 py-5 sm:p-6">
+        <!-- Search and Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+          <div class="flex-1 min-w-0">
+            <input 
+              type="text" 
+              placeholder="Search team members..." 
+              class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+              [(ngModel)]="searchTerm"
+              (input)="filterMembers()"
+            >
+          </div>
+          <div class="mt-3 sm:mt-0 sm:ml-4">
+            <select class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm" [(ngModel)]="roleFilter" (change)="filterMembers()">
+              <option value="">All Roles</option>
+              <option value="owner">Owner</option>
+              <option value="admin">Admin</option>
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Team Members Table -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Member</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr *ngFor="let member of filteredMembers" class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10">
+                      <div class="h-10 w-10 rounded-full bg-primary-500 flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">{{ getInitials(member.first_name, member.last_name) }}</span>
+                      </div>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-medium text-gray-900">{{ member.first_name }} {{ member.last_name }}</div>
+                      <div class="text-sm text-gray-500">{{ member.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" [ngClass]="getRoleClass(member.role)">
+                    {{ member.role }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {{ formatDate(member.joined_at) }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                    Active
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                  <button class="text-primary-600 hover:text-primary-900 mr-3" (click)="editMember(member)">Edit</button>
+                  <button class="text-red-600 hover:text-red-900" (click)="removeMember(member)" [disabled]="member.role === 'owner'">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="filteredMembers.length === 0" class="text-center py-12">
+          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900">No team members found</h3>
+          <p class="mt-1 text-sm text-gray-500">Get started by inviting a team member.</p>
+          <div class="mt-6">
+            <button class="btn-primary" (click)="showInviteModal = true">Invite Member</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invite Modal -->
+  <div *ngIf="showInviteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+      <h3 class="text-lg font-medium text-gray-900 mb-4">Invite Team Member</h3>
+      
+      <form (ngSubmit)="sendInvite()">
+        <div class="space-y-4">
+          <div>
+            <label for="inviteEmail" class="block text-sm font-medium text-gray-700">Email address</label>
+            <input 
+              id="inviteEmail" 
+              type="email" 
+              required 
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+              placeholder="colleague@example.com"
+              [(ngModel)]="inviteEmail"
+            >
+          </div>
+          
+          <div>
+            <label for="inviteRole" class="block text-sm font-medium text-gray-700">Role</label>
+            <select 
+              id="inviteRole" 
+              required 
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+              [(ngModel)]="inviteRole"
+            >
+              <option value="">Select a role</option>
+              <option value="admin">Admin</option>
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end space-x-3">
+          <button type="button" class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500" (click)="showInviteModal = false">Cancel</button>
+          <button type="submit" class="btn-primary" [disabled]="loading">
+            {{ loading ? 'Sending...' : 'Send Invitation' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
